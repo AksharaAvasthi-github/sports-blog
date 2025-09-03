@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sports Blog - Dark Mode</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #12121b;
+      color: #ddd;
+    }
+    .glow-blue {
+      text-shadow:
+        0 0 5px #3b82f6,
+        0 0 10px #2563eb,
+        0 0 15px #1e40af;
+    }
+    .btn-glow {
+      box-shadow:
+        0 0 8px #2563eb,
+        0 0 15px #3b82f6;
+      transition: box-shadow 0.3s ease;
+    }
+    .btn-glow:hover {
+      box-shadow:
+        0 0 15px #60a5fa,
+        0 0 30px #3b82f6;
+    }
+    .card-bg {
+      background: rgba(30, 30, 42, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 0.5rem;
+    }
+    nav {
+      background: linear-gradient(90deg, #1e40af, #6d28d9);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 shadow-lg">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="{{ url_for('home') }}" class="text-2xl font-extrabold glow-blue hover:text-blue-400 transition">
+        Sports<span class="text-purple-400">Blog</span>
+      </a>
+      <div class="hidden md:flex space-x-6">
+        <a href="{{ url_for('home') }}" class="hover:text-blue-400 transition">Home</a>
+        <a href="{{ url_for('user_blogs') }}" class="hover:text-blue-400 transition">User Blogs</a>
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('create_blog') }}" class="hover:text-blue-400 transition">Create Blog</a>
+          <a href="{{ url_for('recommendations') }}" class="hover:text-blue-400 transition">Recommendations</a>
+          <a href="{{ url_for('logout') }}" class="hover:text-blue-400 transition">Logout</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="hover:text-blue-400 transition">Login</a>
+          <a href="{{ url_for('register') }}" class="hover:text-blue-400 transition">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative bg-cover bg-center h-[75vh] flex items-center justify-center text-white" style="background-image: url('https://images.pexels.com/photos/46798/the-ball-stadion-football-the-pitch-46798.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940');">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-900 via-purple-900 to-indigo-900 opacity-90"></div>
+    <div class="z-10 text-center px-6 card-bg p-10 max-w-3xl animate-fade-in-up">
+      <h1 class="text-5xl md:text-6xl font-extrabold glow-blue mb-4">Welcome to <span class="text-purple-400">Sports</span> Blog</h1>
+      <p class="text-lg md:text-xl mb-6 text-gray-300">Explore, create, and share your passion for sports with the world.</p>
+      <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white text-lg font-semibold px-6 py-3 rounded-lg btn-glow transform hover:scale-105 transition">
+        Get Started
+      </a>
+    </div>
+  </section>
+
+  <main class="container mx-auto px-4 py-10">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for message in messages %}
+        <div class="bg-green-900 border border-green-600 text-green-400 px-4 py-3 rounded mb-6 card-bg">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}
+  {% endblock %}
+</main>
+
+   
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-indigo-900 to-purple-900 text-gray-300">
+    <div class="container mx-auto px-6 py-10 grid md:grid-cols-3 gap-8">
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4 glow-blue">Quick Links</h3>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-purple-400 transition">About Us</a></li>
+          <li><a href="#" class="hover:text-purple-400 transition">Contact</a></li>
+          <li><a href="#" class="hover:text-purple-400 transition">Terms of Service</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4 glow-blue">Newsletter</h3>
+        <form class="flex">
+          <input type="email" placeholder="Your email" class="flex-1 px-4 py-2 rounded-l-md border-none focus:outline-none text-black" />
+          <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-md text-white font-medium transition">Subscribe</button>
+        </form>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-white mb-4 glow-blue">Follow Us</h3>
+        <div class="flex space-x-4 text-2xl">
+          <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-purple-400 transition"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="text-center py-6 bg-indigo-900 text-sm border-t border-indigo-700">
+      &copy; 2024 Sports Blog. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
